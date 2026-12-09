@@ -1,6 +1,6 @@
-// Public Firebase web configuration
+
 export const firebaseConfig = {
-  apiKey: "ILAGAY_ANG_EXACT_API_KEY_NG_ESERVE_PROOF_PORTAL",
+  apiKey: "AIzaSyA084RouRlGQPRDMLD1r4YBlxq-zTF3i50",
   authDomain: "eserve-proof-portal.firebaseapp.com",
   databaseURL: "https://eserve-proof-portal-default-rtdb.firebaseio.com/",
   projectId: "eserve-proof-portal",
