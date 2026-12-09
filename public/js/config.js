@@ -1,4 +1,3 @@
-
 // Public Firebase web configuration
 export const firebaseConfig = {
   apiKey: "ILAGAY_ANG_EXACT_API_KEY_NG_ESERVE_PROOF_PORTAL",
