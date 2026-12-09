@@ -1,12 +1,14 @@
-// Public web config (safe to ship; access is controlled by the database rules).
+
+// Public Firebase web configuration
 export const firebaseConfig = {
-  apiKey: "AIzaSyDuYvrBJxaHz5mtsy8yPrR3VEkmlwG_jQ",
-  authDomain: "alawsnake.firebaseapp.com",
-  databaseURL: "https://alawsnake-default-rtdb.asia-southeast1.firebasedatabase.app/",
-  projectId: "alawsnake",
-  storageBucket: "alawsnake.firebasestorage.app",
-  messagingSenderId: "1045638455093",
-  appId: "1:1045638455093:web:80d37f8fc3c6d07093b67c",
-  measurementId: "G-E5Q4WLN5PB"
+  apiKey: "ILAGAY_ANG_EXACT_API_KEY_NG_ESERVE_PROOF_PORTAL",
+  authDomain: "eserve-proof-portal.firebaseapp.com",
+  databaseURL: "https://eserve-proof-portal-default-rtdb.firebaseio.com/",
+  projectId: "eserve-proof-portal",
+  storageBucket: "eserve-proof-portal.firebasestorage.app",
+  messagingSenderId: "268252116650",
+  appId: "1:268252116650:web:6abb5f4052add5af16c2d3",
+  measurementId: "G-5J0RCY8LTT"
 };
+
 export const FUNCTIONS_REGION = "asia-southeast1";
