@@ -1,0 +1,43 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "publicRooms": {
+      ".read": false,
+      ".write": false,
+      ".indexOn": ["createdAt"]
+    },
+    "rooms": {
+      "$roomId": {
+        ".read": "auth != null && data.child('players').child(auth.uid).exists()",
+        "players": {
+          "$uid": {
+            "connected": {
+              ".write": "auth != null && auth.uid === $uid && root.child('rooms/' + $roomId + '/players/' + $uid + '/joinedAt').exists() && newData.exists()",
+              ".validate": "newData.isBoolean()"
+            },
+            "ready": {
+              ".write": "auth != null && auth.uid === $uid && root.child('rooms/' + $roomId + '/players/' + $uid + '/joinedAt').exists() && root.child('rooms/' + $roomId + '/status').val() === 'waiting' && newData.exists()",
+              ".validate": "newData.isBoolean()"
+            },
+            "name": {
+              ".write": "auth != null && auth.uid === $uid && root.child('rooms/' + $roomId + '/players/' + $uid + '/joinedAt').exists() && root.child('rooms/' + $roomId + '/status').val() === 'waiting' && newData.exists()",
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16 && !newData.val().matches(/[<>]/)"
+            }
+          }
+        },
+        "chat": {
+          "$messageId": {
+            ".write": "auth != null && !data.exists() && newData.exists() && root.child('rooms/' + $roomId + '/players/' + auth.uid + '/joinedAt').exists()",
+            ".validate": "newData.hasChildren(['uid','name','message','timestamp'])",
+            "uid": { ".validate": "newData.val() === auth.uid" },
+            "name": { ".validate": "newData.val() === root.child('rooms/' + $roomId + '/players/' + auth.uid + '/name').val()" },
+            "message": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 200" },
+            "timestamp": { ".validate": "newData.val() === now" },
+            "$other": { ".validate": false }
+          }
+        }
+      }
+    }
+  }
+}
